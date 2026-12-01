@@ -85,6 +85,34 @@
       "sha256": "bc303db8590a2c3a3195e2ab839be9bf6f11f7e3c245fb11d68bd5af567b7246"
     },
     {
+      "kind": "skill",
+      "name": "ws-bug-review",
+      "path": "skills/ws-bug-review",
+      "description": "Review every bug of a Workstream project that is in the review state: check that the fix really works, close the bugs that are fixed, send the others back with a rework review that says what is still wrong. Use when the user runs /ws-bug-review or asks to review, check or close the bugs waiting for review.",
+      "category": "workflow",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode",
+        "gemini"
+      ],
+      "sha256": "79d51e32b2714c4a50de6cc52714167c7ae2387cac31859031dc6a06ecffb0f4"
+    },
+    {
+      "kind": "skill",
+      "name": "ws-story-review",
+      "path": "skills/ws-story-review",
+      "description": "Review every story of a Workstream project that is in the review state against its acceptance criteria: mark as done the stories whose criteria are all proven, send the others back with a rework review that lists the unmet criteria. Use when the user runs /ws-story-review or asks to review, check or validate the stories waiting for review.",
+      "category": "workflow",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode",
+        "gemini"
+      ],
+      "sha256": "34609d42469ea72080603e9d2e3ac15e121022725ebaa2e7c6afbc56848df49d"
+    },
+    {
       "kind": "context",
       "name": "preferences",
       "path": "context/preferences.md",
