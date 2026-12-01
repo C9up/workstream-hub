@@ -5,6 +5,20 @@
   "entries": [
     {
       "kind": "skill",
+      "name": "cloudflare-resources",
+      "path": "skills/cloudflare-resources",
+      "description": "Inspect and change Cloudflare resources of a project (D1 databases, KV namespaces, R2 buckets, Worker secrets, deployments, versions, live logs) with the wrangler command. Use in projects that deploy to Cloudflare (wrangler.toml, wrangler.json or wrangler.jsonc present). Replaces the Cloudflare MCP server.",
+      "category": "cloud",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode",
+        "gemini"
+      ],
+      "sha256": "6824b3dcf94fa63c2fb6b456c1165a3efc15e52afd84e79c38bdc65595434899"
+    },
+    {
+      "kind": "skill",
       "name": "code-in-english",
       "path": "skills/code-in-english",
       "description": "Everything that lives in the codebase is written in English (code, identifiers, comments, tests, commit messages, branch names, pull requests), while the conversation with the user and Workstream documents stay in the user's language. Use when writing or changing code, tests or comments, committing, naming a branch, or opening a pull request.",
@@ -22,6 +36,34 @@
         "gemini"
       ],
       "sha256": "b89d465c7ba9ed3b8b1d4777a912169c18ac59a3a9d9a638739e6cfbaaf61300"
+    },
+    {
+      "kind": "skill",
+      "name": "context7",
+      "path": "skills/context7",
+      "description": "Fetch current documentation and code examples of a library, framework, SDK or CLI with the ctx7 command, instead of relying on memory. Use when writing or debugging code that depends on a library API, configuring a tool, or migrating between versions. Replaces the Context7 MCP server.",
+      "category": "docs",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode",
+        "gemini"
+      ],
+      "sha256": "b6dd77fca6f9b3aeba5610c5edff43abc2364d318495b5afc3497d28ea6d0439"
+    },
+    {
+      "kind": "skill",
+      "name": "fallow",
+      "path": "skills/fallow",
+      "description": "Analyse a TypeScript/JavaScript codebase with the fallow command (unused files, exports and dependencies, circular dependencies, duplication, complexity hotspots, review of changed files). Use only in TS/JS projects, before a cleanup, a refactor or a commit review. Replaces the fallow MCP server.",
+      "category": "code-quality",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode",
+        "gemini"
+      ],
+      "sha256": "bd4cdee759f629e7c407bd0173c8617364e802e6d0e33c8d25e98d6354890f84"
     },
     {
       "kind": "skill",
