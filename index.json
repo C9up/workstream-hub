@@ -86,6 +86,20 @@
     },
     {
       "kind": "skill",
+      "name": "workstream-tools",
+      "path": "skills/workstream-tools",
+      "description": "Analyse Workstream data (agent sessions, context savings, projects, logs) with `workstream query`, and edit an image with `workstream image`; built-in tools, to use instead of a throwaway script. Use for a question about sessions or savings, an analysis of Workstream data, or an image edit (crop, resize, convert, assemble).",
+      "category": "workflow",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode",
+        "gemini"
+      ],
+      "sha256": "cb759325875e16b6c94535f4c985d19c757cf1acf0f91fd997b34ae82ccc0562"
+    },
+    {
+      "kind": "skill",
       "name": "ws-bug-review",
       "path": "skills/ws-bug-review",
       "description": "Review every bug of a Workstream project that is in the review state: check that the fix really works, close the bugs that are fixed, send the others back with a rework review that says what is still wrong. Use when the user runs /ws-bug-review or asks to review, check or close the bugs waiting for review.",
