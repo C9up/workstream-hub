@@ -114,6 +114,20 @@
     },
     {
       "kind": "skill",
+      "name": "ws-code-review",
+      "path": "skills/ws-code-review",
+      "description": "Review the code of a Workstream project for real problems: bugs, side effects, security flaws, performance and sub-optimal code, duplication, bad practices, weak architecture and drift from the project's own rules. Each finding is verified before it is reported; proven bugs are filed with report_bug, the rest is kept in the journal. Use when the user runs /ws-code-review, optionally with a target (a path, a commit or range, a story or bug), or asks for a code review or an audit of the code.",
+      "category": "workflow",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode",
+        "gemini"
+      ],
+      "sha256": "2663e7c1ebf3e9c4c2e3e606d8c2efd6314f76024a75c5fbbf6fa65d879a018c"
+    },
+    {
+      "kind": "skill",
       "name": "ws-story-review",
       "path": "skills/ws-story-review",
       "description": "Review every story of a Workstream project that is in the review state against its acceptance criteria: mark as done the stories whose criteria are all proven, send the others back with a rework review that lists the unmet criteria. Use when the user runs /ws-story-review or asks to review, check or validate the stories waiting for review.",
