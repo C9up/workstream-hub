@@ -1,48 +1,48 @@
-# Taille de page et émulation
+# Page size and emulation
 
-## `resize` : la taille du viewport
+## `resize`: the viewport size
 
 ```bash
-browsther resize 1280x800      # la taille du contenu de la page, en pixels CSS
-browsther resize               # montre la taille en cours
-browsther resize --reset       # rend la taille d'avant le premier resize
+browsther resize 1280x800      # the size of the page's content, in CSS pixels
+browsther resize               # shows the current size
+browsther resize --reset       # restores the size from before the first resize
 ```
 
-Chaque onglet ouvert par browsther a sa propre fenêtre (1280×800 au départ) : changer sa taille ne touche aucune autre session. La taille tient d'un appel à l'autre.
+Each tab opened by browsther has its own window (1280×800 at first): changing its size touches no other session. The size holds from one call to the next.
 
-Un onglet ouvert par la page (lien `target=_blank`, `window.open`) partage la fenêtre de celle-ci. Là, `resize` ne touche pas la fenêtre, qui changerait aussi l'autre onglet : il pose la taille sur l'onglet seul, comme l'émulation, et la repose à chaque appel (`per_call: true` en JSON). Elle ne tient donc pas entre deux commandes, comme le reste de l'émulation. De même, `resize --reset` et `emulate --reset` ne rendent pas sa taille à une fenêtre que d'autres onglets ont rejointe depuis le `resize` : ils posent la taille d'origine sur l'onglet seul, et les autres gardent la leur.
+A tab opened by the page (a `target=_blank` link, `window.open`) shares that page's window. There, `resize` does not touch the window, which would change the other tab too: it sets the size on that tab alone, like emulation, and sets it again on each call (`per_call: true` in JSON). So it does not hold between two commands, like the rest of the emulation. Likewise, `resize --reset` and `emulate --reset` do not give its size back to a window other tabs have joined since the `resize`: they set the original size on that tab alone, and the others keep theirs.
 
-## `emulate` : un appareil, un thème, un réseau
+## `emulate`: a device, a theme, a network
 
-Les options s'ajoutent à l'émulation déjà en place ; `--reset` annule tout (taille comprise) avant d'appliquer les autres. Sans option : l'émulation en cours.
+Options add to the emulation already in place; `--reset` cancels everything (size included) before applying the others. Without options: the current emulation.
 
-| `--device` | Viewport | Ratio | Mobile et tactile |
+| `--device` | Viewport | Ratio | Mobile and touch |
 |---|---|---|---|
-| `iphone` | 393×852 | 3 | oui, user-agent Safari iOS |
-| `pixel` | 412×915 | 2,625 | oui, user-agent Chrome Android |
-| `ipad` | 820×1180 | 2 | oui, user-agent Safari iPadOS |
-| `desktop-1440` | 1440×900 | 1 | non |
-| `desktop-1920` | 1920×1080 | 1 | non |
+| `iphone` | 393×852 | 3 | yes, iOS Safari user agent |
+| `pixel` | 412×915 | 2.625 | yes, Android Chrome user agent |
+| `ipad` | 820×1180 | 2 | yes, iPadOS Safari user agent |
+| `desktop-1440` | 1440×900 | 1 | no |
+| `desktop-1920` | 1920×1080 | 1 | no |
 
 ```bash
 browsther emulate --device iphone --color-scheme dark
 browsther emulate --network slow-3g          # slow-3g, fast-3g, 4g, offline
-browsther emulate --cpu 4                    # 4 : un téléphone moyen ; 1 : plus de ralentissement
-browsther emulate --geo 46.52,6.63           # la permission de géolocalisation est accordée
-browsther emulate --user-agent "Mozilla/5.0 …"   # vide : celui de Chrome
+browsther emulate --cpu 4                    # 4: an average phone; 1: no more throttling
+browsther emulate --geo 46.52,6.63           # the geolocation permission is granted
+browsther emulate --user-agent "Mozilla/5.0 …"   # empty: Chrome's own
 browsther emulate --reset
 ```
 
-**Ce qui tient, ce qui ne tient pas.** Chrome efface l'émulation (ratio, mode mobile, tactile, user-agent, thème, réseau, processeur, position) dès que la connexion qui l'a posée se ferme. La session la garde et browsther la repose au début de chaque appel : les commandes la voient toutes, mais un script de la page qui tourne *entre* deux commandes voit Chrome sans elle. La taille de la fenêtre, elle, tient (sauf dans une fenêtre partagée, voir `resize`).
+**What holds, what does not.** Chrome clears the emulation (ratio, mobile mode, touch, user agent, theme, network, CPU, position) as soon as the connection that set it closes. The session keeps it and browsther sets it again at the start of each call: every command sees it, but a page script running *between* two commands sees Chrome without it. The window size, however, holds (except in a shared window, see `resize`).
 
-**Une page sans balise `<meta name="viewport">`** s'affiche en mobile comme sur un vrai téléphone : dézoomée sur 980 px de large. `emulate` le signale (« viewport 980×… ») et `shot` capture bien l'écran du téléphone (1179×2556 pour un iPhone). Si la page devait être responsive, c'est la balise qui manque.
+**A page without a `<meta name="viewport">` tag** shows on mobile as on a real phone: zoomed out to 980 px wide. `emulate` says so (« viewport 980×… ») and `shot` does capture the phone's screen (1179×2556 for an iPhone). If the page was meant to be responsive, the tag is what is missing.
 
-## Recette : capturer en mobile et en desktop
+## Recipe: screenshots in mobile and desktop
 
 ```bash
 browsther goto localhost:5173
-browsther emulate --device iphone && browsther shot --full -o /chemin/accueil-mobile.png
-browsther emulate --reset && browsther resize 1440x900 && browsther shot --full -o /chemin/accueil-desktop.png
+browsther emulate --device iphone && browsther shot --full -o /path/home-mobile.png
+browsther emulate --reset && browsther resize 1440x900 && browsther shot --full -o /path/home-desktop.png
 ```
 
-Puis lire les deux fichiers avec l'outil de lecture d'image. `--max-width` (1568 par défaut) réduit l'image à la capture ; une capture `--full` très haute reste lisible en la découpant par zone avec `--uid`.
+Then read both files with the image-reading tool. `--max-width` (1568 by default) reduces the image at capture; a very tall `--full` screenshot stays readable when cut by area with `--uid`.

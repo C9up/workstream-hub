@@ -7,9 +7,9 @@
       "kind": "skill",
       "name": "browsther",
       "path": "skills/browsther",
-      "description": "Piloter Chrome (ou Firefox) depuis le shell avec la commande `browsther` — ouvrir et vérifier une page (site local en dev ou en ligne), tester une interface, cliquer, remplir et envoyer un formulaire, capturer l'écran en mobile ou en desktop, lire la console et les requêtes réseau, exécuter du JavaScript dans la page, mesurer LCP, CLS et TBT, auditer avec Lighthouse. Utiliser pour toute tâche dans un navigateur, à la place des outils MCP chrome-devtools et playwright.",
+      "description": "Drive Chrome (or Firefox) from the shell with the `browsther` command — open and check a page (a local dev site or a live one), test a UI, click, fill in and submit a form, take mobile or desktop screenshots, read the console and network requests, run JavaScript in the page, measure LCP, CLS and TBT, audit with Lighthouse. Use for any task in a browser, instead of the chrome-devtools and playwright MCP tools.",
       "category": "browser",
-      "sha256": "2acb4577f8e5cbdbbd31ea98eb3e1438388d7f59597f5f9089aa0178836313a9"
+      "sha256": "94c5e00dbed8b2799194b7de24b719f07ffe22efec7e45f289a812b3325bc023"
     },
     {
       "kind": "skill",

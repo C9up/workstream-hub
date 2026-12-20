@@ -1,45 +1,45 @@
-# browsther sur Firefox
+# browsther on Firefox
 
-Firefox se pilote en WebDriver BiDi, avec les mêmes commandes, les mêmes uid et les mêmes sorties que Chrome. À utiliser quand la tâche le demande (« vérifie sous Firefox », un bug propre à Gecko, une comparaison entre navigateurs) ; sinon, Chrome reste le navigateur par défaut.
+Firefox is driven through WebDriver BiDi, with the same commands, the same uids and the same outputs as Chrome. Use it when the task asks for it ("check on Firefox", a Gecko-specific bug, a comparison between browsers); otherwise Chrome stays the default browser.
 
-## Viser Firefox
+## Targeting Firefox
 
 ```bash
-browsther --browser firefox goto localhost:5173      # sur chaque appel…
-export BROWSTHER_BROWSER=firefox                      # …ou une fois pour tout le shell
-browsther --browser-path ~/bin/firefox-nightly goto … # un autre exécutable : Firefox s'il s'appelle firefox
+browsther --browser firefox goto localhost:5173      # on each call…
+export BROWSTHER_BROWSER=firefox                      # …or once for the whole shell
+browsther --browser-path ~/bin/firefox-nightly goto … # another executable: Firefox if it is called firefox
 ```
 
-- Le premier appel lance Firefox (le flatpak `org.mozilla.firefox` s'il n'y en a pas d'autre) sur un profil propre à browsther, jamais celui de l'utilisateur. `--isolated` et `--headless` marchent comme avec Chrome.
-- Chrome et Firefox tournent côte à côte, mais **une session ne suit qu'un navigateur** : en changer lui fait oublier ses onglets et ses uid (les onglets restent ouverts). Pour comparer les deux, une session chacun : `browsther --session ff --browser firefox …` à côté des appels Chrome habituels.
-- `browsther --browser firefox status` : version, onglets, page courante.
-- Firefox n'accepte qu'un pilote à la fois : un **relais** lancé par browsther tient la connexion tant que Firefox tourne, et garde la console, le réseau et les boîtes de dialogue. `--connect` n'existe pas pour Firefox.
+- The first call starts Firefox (the `org.mozilla.firefox` flatpak if there is no other) on a profile of browsther's own, never the user's. `--isolated` and `--headless` work as with Chrome.
+- Chrome and Firefox run side by side, but **a session follows only one browser**: switching makes it forget its tabs and uids (the tabs stay open). To compare the two, one session each: `browsther --session ff --browser firefox …` next to the usual Chrome calls.
+- `browsther --browser firefox status`: version, tabs, current page.
+- Firefox accepts only one driver at a time: a **relay** started by browsther holds the connection as long as Firefox runs, and keeps the console, the network and dialogs. `--connect` does not exist for Firefox.
 
-## Ce qui est propre à Chrome
+## What is Chrome only
 
-Ces commandes échouent sous Firefox avec « `X` est propre à Chrome » : relance-les avec `--browser chrome`.
+These commands fail on Firefox with « `X` est propre à Chrome »: run them again with `--browser chrome`.
 
-| Commande | Pourquoi |
+| Command | Why |
 |---|---|
-| `trace` | les traces de performance passent par le traceur de Chrome |
-| `audit` | Lighthouse n'audite que Chrome |
-| `drag` | le glisser-déposer HTML5 passe par l'interception de Chrome |
+| `trace` | performance traces go through Chrome's tracer |
+| `audit` | Lighthouse only audits Chrome |
+| `drag` | HTML5 drag and drop goes through Chrome's interception |
 
-L'option `--human` (rythme humain) l'est aussi : `click`, `click-at`, `hover`, `fill`, `fill-form`, `type` et `key` échouent avec elle sous Firefox plutôt que de faire des gestes immédiats. Relance sans `--human` (ou avec `BROWSTHER_HUMAN=0`), ou sur Chrome.
+The `--human` option (human pacing) is too: with it, `click`, `click-at`, `hover`, `fill`, `fill-form`, `type` and `key` fail on Firefox rather than making instant gestures. Run them again without `--human` (or with `BROWSTHER_HUMAN=0`), or on Chrome.
 
-## Discrétion
+## Discretion
 
-- **`navigator.webdriver` vaut `true`** pour toute page : Firefox le met dès que son agent distant tourne, et aucune préférence ne le retire (essayé sur Firefox 162). Un site qui cherche les robots le verra : sur un tel site, préfère Chrome.
-- Le reste ne se voit pas : l'user-agent ne dit pas « headless », les scripts de browsther ne passent pas par les fonctions de la page, et lire la console ne laisse pas de trace. **La console se lit donc sans `--console`** sous Firefox.
+- **`navigator.webdriver` is `true`** for every page: Firefox sets it as soon as its remote agent runs, and no preference removes it (tried on Firefox 162). A site that looks for bots will see it: on such a site, prefer Chrome.
+- The rest cannot be seen: the user agent does not say "headless", browsther's scripts do not go through the page's functions, and reading the console leaves no trace. **So the console is read without `--console`** on Firefox.
 
-## Ce qui diffère
+## What differs
 
-- **`emulate`** : `--device` (taille, densité, user-agent), `--geo`, `--user-agent` et `--network offline`. Échouent avant tout changement : `--color-scheme`, `--cpu`, les autres profils réseau. Un appareil mobile n'a ni le tactile ni la mise en page mobile (la balise viewport est ignorée) : la sortie le dit. `--geo` accorde aussi la géolocalisation à l'origine de la page.
-- **L'émulation tient entre deux appels**, et après une navigation (c'est le relais qui la porte) : un script de la page la voit aussi entre deux commandes, contrairement à Chrome.
-- **`resize`** ne touche que l'onglet visé, jamais la fenêtre.
-- **`permissions`** : seulement `camera`, `geolocation`, `microphone`, `midi`, `notifications`, `persistent-storage`, `screen-wake-lock` (pas de presse-papiers). `permissions reset` les remet à « prompt » pour l'origine de la page, pas pour toutes.
-- **`net`** : l'adresse du serveur n'existe pas, et l'initiateur est souvent `other`. Le détail le dit (« non fourni par le navigateur : … ») et le JSON les liste dans `missing` : ne les cherche pas ailleurs.
-- **`console`** : une exception s'écrit `Error: …`, sans le « Uncaught » de Chrome ; une promesse rejetée ressemble à une exception.
-- **`snapshot`** : mêmes lignes que Chrome, sauf `input type=date`, qui donne `Date "Date"` sans les sous-champs Jour, Mois, Année. Pour la valeur : `eval --arg <uid> '(el) => el.value'`.
-- **`upload` sur un bouton** qui ouvre le sélecteur de fichiers : browsther clique et répond au sélecteur ; sur un `input type=file`, il remplit le champ directement.
-- **Une boucle infinie** (`while (true) {}`) bloque l'onglet : Firefox ne permet pas d'interrompre un script par BiDi. `eval --timeout` rend la main, mais la page reste figée ; `browsther --browser firefox stop` relance tout.
+- **`emulate`**: `--device` (size, density, user agent), `--geo`, `--user-agent` and `--network offline`. These fail before any change: `--color-scheme`, `--cpu`, the other network profiles. A mobile device has neither touch nor mobile layout (the viewport tag is ignored): the output says so. `--geo` also grants geolocation to the page's origin.
+- **Emulation holds between two calls**, and after a navigation (the relay carries it): a page script sees it between two commands too, unlike Chrome.
+- **`resize`** touches only the targeted tab, never the window.
+- **`permissions`**: only `camera`, `geolocation`, `microphone`, `midi`, `notifications`, `persistent-storage`, `screen-wake-lock` (no clipboard). `permissions reset` puts them back to "prompt" for the page's origin, not for all.
+- **`net`**: the server address does not exist, and the initiator is often `other`. The detail says so (« non fourni par le navigateur : … ») and the JSON lists them in `missing`: do not look for them elsewhere.
+- **`console`**: an exception reads `Error: …`, without Chrome's "Uncaught"; a rejected promise looks like an exception.
+- **`snapshot`**: the same lines as Chrome, except `input type=date`, which gives `Date "Date"` without the Day, Month, Year subfields. For the value: `eval --arg <uid> '(el) => el.value'`.
+- **`upload` on a button** that opens the file picker: browsther clicks and answers the picker; on an `input type=file`, it fills the field directly.
+- **An infinite loop** (`while (true) {}`) blocks the tab: Firefox does not allow interrupting a script over BiDi. `eval --timeout` returns, but the page stays frozen; `browsther --browser firefox stop` restarts everything.
