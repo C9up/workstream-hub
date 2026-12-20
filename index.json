@@ -5,6 +5,14 @@
   "entries": [
     {
       "kind": "skill",
+      "name": "browsther",
+      "path": "skills/browsther",
+      "description": "Piloter Chrome (ou Firefox) depuis le shell avec la commande `browsther` — ouvrir et vérifier une page (site local en dev ou en ligne), tester une interface, cliquer, remplir et envoyer un formulaire, capturer l'écran en mobile ou en desktop, lire la console et les requêtes réseau, exécuter du JavaScript dans la page, mesurer LCP, CLS et TBT, auditer avec Lighthouse. Utiliser pour toute tâche dans un navigateur, à la place des outils MCP chrome-devtools et playwright.",
+      "category": "browser",
+      "sha256": "2acb4577f8e5cbdbbd31ea98eb3e1438388d7f59597f5f9089aa0178836313a9"
+    },
+    {
+      "kind": "skill",
       "name": "cloudflare-resources",
       "path": "skills/cloudflare-resources",
       "description": "Inspect and change Cloudflare resources of a project (D1 databases, KV namespaces, R2 buckets, Worker secrets, deployments, versions, live logs) with the wrangler command. Use in projects that deploy to Cloudflare (wrangler.toml, wrangler.json or wrangler.jsonc present). Replaces the Cloudflare MCP server.",
