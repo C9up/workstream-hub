@@ -8,9 +8,9 @@ browsther resize               # shows the current size
 browsther resize --reset       # restores the size from before the first resize
 ```
 
-Each tab opened by browsther has its own window (1280×800 at first): changing its size touches no other session. The size holds from one call to the next.
+Each session has its own window (1280×800 at first), where `new` adds its tabs: changing its size touches no other session. While a tab is alone in that window, `resize` changes the window, and the size holds from one call to the next.
 
-A tab opened by the page (a `target=_blank` link, `window.open`) shares that page's window. There, `resize` does not touch the window, which would change the other tab too: it sets the size on that tab alone, like emulation, and sets it again on each call (`per_call: true` in JSON). So it does not hold between two commands, like the rest of the emulation. Likewise, `resize --reset` and `emulate --reset` do not give its size back to a window other tabs have joined since the `resize`: they set the original size on that tab alone, and the others keep theirs.
+A tab that shares its window — opened by `new` beside the current page, or by the page (a `target=_blank` link, `window.open`) — gets a size of its own. There, `resize` does not touch the window, which would change the other tabs too: it sets the size on that tab alone, like emulation, and sets it again on each call (`per_call: true` in JSON). So it does not hold between two commands, like the rest of the emulation. Likewise, `resize --reset` and `emulate --reset` do not give its size back to a window other tabs have joined since the `resize`: they set the original size on that tab alone, and the others keep theirs.
 
 ## `emulate`: a device, a theme, a network
 

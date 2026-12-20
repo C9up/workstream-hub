@@ -9,7 +9,7 @@
       "path": "skills/browsther",
       "description": "Drive Chrome (or Firefox) from the shell with the `browsther` command — open and check a page (a local dev site or a live one), test a UI, click, fill in and submit a form, take mobile or desktop screenshots, read the console and network requests, run JavaScript in the page, measure LCP, CLS and TBT, audit with Lighthouse. Use for any task in a browser, instead of the chrome-devtools and playwright MCP tools.",
       "category": "browser",
-      "sha256": "94c5e00dbed8b2799194b7de24b719f07ffe22efec7e45f289a812b3325bc023"
+      "sha256": "49f503c6c32f7fc7a7f1d120ee6ea72af049d74952905bd418b6c24dbdfe79a5"
     },
     {
       "kind": "skill",

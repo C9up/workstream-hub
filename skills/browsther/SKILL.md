@@ -53,8 +53,8 @@ browsther shot                        # .png in the session's temporary folder
 browsther shot --full -o docs/home.png
 browsther shot --uid 1_12 -o button.webp --quality 80
 
-# Tabs
-browsther new http://localhost:3000/admin     # opens a tab, waits for it to load, makes it the current page
+# Tabs: only to keep several pages open at once (see Rules)
+browsther new http://localhost:3000/admin     # opens a tab beside the current page, in its window, waits for it to load, makes it the current page
 browsther pages                               # → the current page, • the session's other tabs
 browsther select 23e6                         # an id from `pages`, or its start
 # `goto`, `snapshot`, `click`… always act on the current page: after `new`, that is the new tab
@@ -105,6 +105,7 @@ browsther audit                               # Lighthouse: scores and failing a
 
 ## Rules
 
+- **One tab, reused**: to go to another page, `goto` in the current tab; never `new` just to navigate. `new` is for a page that must stay open beside the current one (compare two pages, an admin page next to the site, a second user): the session's tabs open as tabs of one window. Before `new`, check `pages`: a page already open gets `select`ed, not opened again. Close with `close` the tabs you no longer need.
 - **Screenshots**: `shot` writes a file and returns its path. To see the image, read that file with the image-reading tool. The width is reduced to 1568 px by default, the largest a model reads without scaling it down itself (`--max-width 0`: never reduce). To compare mobile and desktop: `emulate --device iphone`, `shot -o m.png`, `emulate --reset`, `shot -o d.png`.
 - **After a navigation, a new snapshot.** `click` itself waits for the load the click starts. For a page that loads its data later, `wait --text …` then `snapshot` (or `wait … --snapshot`).
 - **Multi-line code: `eval -f` or `eval -` with a heredoc**, never nested quotes on one line. The returned value must be JSON-serialisable: return `el.textContent`, not `el`.
@@ -113,7 +114,7 @@ browsther audit                               # Lighthouse: scores and failing a
   - **A site in development** (localhost, staging): `--no-stealth` (or `BROWSTHER_STEALTH=0`) turns every protection off and reads the console by default. Chrome's launch options change only at its next launch: `status` says whether it runs with or without them.
   - **A site that watches the mouse and keyboard** (anti-bot, protected form, invisible captcha): `--human` (or `BROWSTHER_HUMAN=1`). `click`, `hover`, `fill`, `type` and `key` then move the mouse along a curve from its last position, aim at a random point of the element, scroll with the wheel and type key by key: one to two seconds more per action. Chrome only.
 - **Console and network** only show the page's last load; `--all` adds the earlier ones. What happened before browsther's first call on a tab is not known: `goto --reload` to see it.
-- **Emulation** is set again on each call, not in between: a page script running between two commands sees Chrome without it. The size (`resize`, and a device's size) holds, except for a tab opened by the page, which shares its window.
+- **Emulation** is set again on each call, not in between: a page script running between two commands sees Chrome without it. The size (`resize`, and a device's size) holds for a tab alone in its window; a tab that shares its window (opened by `new` or by the page) gets its size on its own, set again on each call.
 - **Do not close Chrome** (`browsther stop`): other sessions may be using it. Close your tabs with `close`. For a trial that must leave nothing behind: `--isolated` (a throwaway profile, deleted by `stop`) and `--headless`, or `BROWSTHER_ISOLATED=1 BROWSTHER_HEADLESS=1`.
 - **Under flatpak**, Chrome does not see the host's folders: `upload` copies the files into its sandbox itself and checks that the page received them whole.
 - A Chrome started elsewhere: `--connect http://127.0.0.1:9222`. Another executable (Brave, Chromium, Edge): `--chrome <path>`.
